@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YT Studio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<title>YT Studio (Free)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>YT Studio</h1>
+  <span id="status" class="status"></span>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="script" class="active">Script</button>
+  <button data-tab="hook">Hook</button>
+  <button data-tab="title">Titles</button>
+  <button data-tab="seo">SEO</button>
+  <button data-tab="ideas">Ideas</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
+<main>
+  <section id="tab-script" class="panel active">
+    <label>Video idea / topic
+      <textarea id="script-idea" rows="3" placeholder="e.g. 3 mistakes new YouTubers make with thumbnails"></textarea>
+    </label>
+    <label>Target length (minutes)
+      <input id="script-len" type="number" min="1" max="30" value="8">
+    </label>
+    <button class="primary" data-run="script">Write script</button>
+    <div class="output" id="out-script"></div>
+  </section>
+
+  <section id="tab-hook" class="panel">
+    <label>Video title or topic
+      <textarea id="hook-idea" rows="3" placeholder="Paste your title or topic"></textarea>
+    </label>
+    <button class="primary" data-run="hook">Write 3 openings</button>
+    <div class="output" id="out-hook"></div>
+  </section>
+
+  <section id="tab-title" class="panel">
+    <label>What is the video about?
+      <textarea id="title-idea" rows="3" placeholder="Short description of the video"></textarea>
+    </label>
+    <button class="primary" data-run="title">Give 10 titles</button>
+    <div class="output" id="out-title"></div>
+  </section>
+
+  <section id="tab-seo" class="panel">
+    <label>Title
+      <input id="seo-title" type="text" maxlength="100" placeholder="Video title">
+    </label>
+    <label>Script or transcript (optional, used for chapters)
+      <textarea id="seo-script" rows="5" placeholder="Paste script with timestamps if you have it"></textarea>
+    </label>
+    <label>Video length (mm:ss)
+      <input id="seo-len" type="text" value="12:48">
+    </label>
+    <button class="primary" data-run="seo">Write description + tags</button>
+    <div class="output" id="out-seo"></div>
+    <h3>Check a description</h3>
+    <label>Paste description to check
+      <textarea id="seo-check" rows="5"></textarea>
+    </label>
+    <button data-check="description">Check rules</button>
+    <div class="output" id="chk-seo"></div>
+  </section>
+
+  <section id="tab-ideas" class="panel">
+    <label>Niche keyword
+      <input id="ideas-q" type="text" placeholder="e.g. budget gaming laptop">
+    </label>
+    <button class="primary" id="btn-ideas">Find what's working (last 30 days)</button>
+    <div class="output" id="out-ideas"></div>
+    <button data-run="ideas">Suggest 5 video ideas from these</button>
+    <div class="output" id="out-ideas-ai"></div>
+  </section>
+
+  <section id="tab-settings" class="panel">
+    <h3>API keys (stored only on this phone)</h3>
+    <label>Gemini API key (Google AI Studio, free)
+      <input id="key-gemini" type="password" autocomplete="off">
+    </label>
+    <label>Gemini model
+      <input id="model-gemini" type="text" value="gemini-3.1-flash-lite">
+    </label>
+    <label>Groq API key (console.groq.com, free) — backup when Gemini limit is hit
+      <input id="key-groq" type="password" autocomplete="off">
+    </label>
+    <label>Groq model
+      <input id="model-groq" type="text" value="openai/gpt-oss-20b">
+    </label>
+    <label>YouTube Data API key (Google Cloud, free)
+      <input id="key-yt" type="password" autocomplete="off">
+    </label>
+    <h3>Your voice and channel</h3>
+    <label>Your voice (paste 2–3 of your own scripts)
+      <textarea id="voice" rows="6" placeholder="Short, direct, Hinglish, uses 'dosto'..."></textarea>
+    </label>
+    <label>Channel (niche, audience, video length, upload days)
+      <textarea id="channel" rows="3"></textarea>
+    </label>
+    <button class="primary" id="btn-save">Save settings</button>
+    <button id="btn-clear">Clear all data</button>
+    <p class="hint">Keys are sent only to Google / Groq / YouTube. Restrict your Gemini and YouTube keys to this app's domain in Google Cloud Console.</p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
